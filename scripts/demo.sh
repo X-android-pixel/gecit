@@ -83,6 +83,6 @@ wait $GECIT_PID 2>/dev/null
 
 echo ""
 echo -e "  ${BOLD}Method:${NC} DoH DNS + eBPF sock_ops → perf event → raw socket"
-echo -e "  ${BOLD}Fake SNI:${NC} www.google.com (TTL=$TTL, expires before server)"
+echo -e "  ${BOLD}Fake SNI:${NC} speedtest.net (TTL=$TTL, expires before server)"
 echo -e "  ${BOLD}Real SNI:${NC} discord.com (reaches server, DPI desynchronized)"
 echo ""

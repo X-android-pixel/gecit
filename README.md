@@ -22,15 +22,15 @@ gecit intercepts the connection
   Linux:  eBPF sock_ops fires (inside kernel, before app sends data)
   macOS/Windows: TUN device captures packet, gVisor netstack terminates TCP
     ↓
-Fake ClientHello with SNI "www.google.com" sent with low TTL
+Fake ClientHello with SNI "speedtest.net" sent with low TTL
     ↓
-Fake reaches DPI → DPI records "google.com" → allows connection
+Fake reaches DPI → DPI records "speedtest.net" → allows connection
 Fake expires before server (low TTL) → server never sees it
     ↓
 Real ClientHello passes through → DPI already desynchronized
 ```
 
-Some ISPs inspect the TLS ClientHello SNI field to identify and block specific domains. gecit sends a fake ClientHello with a different SNI (`www.google.com`) and a low TTL before the real one. The DPI processes the fake and lets the connection through. The fake packet expires before reaching the server due to its low TTL.
+Some ISPs inspect the TLS ClientHello SNI field to identify and block specific domains. gecit sends a fake ClientHello with a different SNI (`speedtest.net`) and a low TTL before the real one. The DPI processes the fake and lets the connection through. The fake packet expires before reaching the server due to its low TTL.
 
 Additionally, some ISPs poison DNS responses. gecit includes a built-in DoH (DNS-over-HTTPS) server that resolves domains through encrypted HTTPS, bypassing DNS-level blocking.
 

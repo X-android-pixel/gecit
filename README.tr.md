@@ -20,15 +20,15 @@ gecit bağlantıyı yakalar
   Linux:  eBPF sock_ops tetiklenir (kernel içinde, uygulama veri göndermeden önce)
   macOS/Windows: TUN cihazı paketi yakalar, gVisor netstack TCP'yi sonlandırır
     ↓
-Düşük TTL ile sahte ClientHello gönderilir (SNI: "www.google.com")
+Düşük TTL ile sahte ClientHello gönderilir (SNI: "speedtest.net")
     ↓
-Sahte paket DPI'a ulaşır → DPI "google.com" kaydeder → bağlantıya izin verir
+Sahte paket DPI'a ulaşır → DPI "speedtest.net" kaydeder → bağlantıya izin verir
 Sahte paket sunucuya ulaşamaz (düşük TTL) → sunucu görmez
     ↓
 Gerçek ClientHello geçer → DPI zaten yanıltılmış
 ```
 
-Bazı ISP'ler TLS ClientHello'daki SNI alanını inceleyerek belirli alan adlarını tespit edip engeller. gecit, gerçek ClientHello'dan önce farklı bir SNI (`www.google.com`) ve düşük TTL ile sahte bir ClientHello gönderir. DPI sahte paketi işler ve bağlantıya izin verir. Sahte paket düşük TTL nedeniyle sunucuya ulaşmadan yok olur.
+Bazı ISP'ler TLS ClientHello'daki SNI alanını inceleyerek belirli alan adlarını tespit edip engeller. gecit, gerçek ClientHello'dan önce farklı bir SNI (`speedtest.net`) ve düşük TTL ile sahte bir ClientHello gönderir. DPI sahte paketi işler ve bağlantıya izin verir. Sahte paket düşük TTL nedeniyle sunucuya ulaşmadan yok olur.
 
 Bazı ISP'ler DNS yanıtlarını da zehirler. gecit, dahili DoH sunucusu ile DNS sorgularını şifreli HTTPS üzerinden çözer.
 
