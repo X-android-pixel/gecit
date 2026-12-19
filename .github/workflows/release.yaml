@@ -2,8 +2,6 @@ name: Release
 
 on:
   push:
-    tags:
-      - 'v*'
 
 permissions:
   contents: read
@@ -116,6 +114,7 @@ jobs:
   msi:
     name: Build MSI
     runs-on: windows-latest
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     steps:
       - uses: actions/checkout@v4
@@ -205,6 +204,7 @@ jobs:
   packages:
     name: Build packages
     runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     steps:
       - uses: actions/checkout@v4
@@ -268,6 +268,7 @@ jobs:
   release:
     name: Create release
     runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: [build, msi, packages]
     permissions:
       contents: write
@@ -319,6 +320,7 @@ jobs:
   tap:
     name: Publish Homebrew cask
     runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: release
     # HOMEBREW_TAP_GITHUB_TOKEN is an environment secret. A job without this
     # line reads it as an empty string and the push to the tap fails.
