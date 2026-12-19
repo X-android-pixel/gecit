@@ -1,10 +1,12 @@
 package fake
 
-// TLSClientHello is a minimal TLS ClientHello with SNI "www.google.com".
-// DPI processes this fake and records google.com as the SNI.
+const DefaultSNI = "speedtest.net"
+
+// TLSClientHello is a minimal TLS ClientHello with the default SNI.
+// DPI processes this fake and records the default SNI.
 // The real ClientHello follows — DPI is already desynchronized.
 var TLSClientHello = func() []byte {
-	sni := []byte("www.google.com")
+	sni := []byte(DefaultSNI)
 	sniLen := len(sni)
 
 	sniExt := []byte{0x00, 0x00} // extension type: server_name

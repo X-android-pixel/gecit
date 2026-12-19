@@ -55,10 +55,13 @@ func TestTLSClientHello_ClientVersion(t *testing.T) {
 
 func TestTLSClientHello_SNI(t *testing.T) {
 	ch := TLSClientHello
-	sni := []byte("www.google.com")
+	sni := []byte(DefaultSNI)
 
 	if !bytes.Contains(ch, sni) {
-		t.Fatal("ClientHello does not contain SNI \"www.google.com\"")
+		t.Fatalf("ClientHello does not contain SNI %q", DefaultSNI)
+	}
+	if bytes.Contains(ch, []byte("www.google.com")) {
+		t.Fatal("ClientHello still contains the Google SNI")
 	}
 }
 

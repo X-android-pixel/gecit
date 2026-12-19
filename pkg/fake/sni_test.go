@@ -4,8 +4,8 @@ import "testing"
 
 func TestParseSNI_FromOurClientHello(t *testing.T) {
 	sni := ParseSNI(TLSClientHello)
-	if sni != "www.google.com" {
-		t.Fatalf("got %q, want %q", sni, "www.google.com")
+	if sni != DefaultSNI {
+		t.Fatalf("got %q, want %q", sni, DefaultSNI)
 	}
 }
 
